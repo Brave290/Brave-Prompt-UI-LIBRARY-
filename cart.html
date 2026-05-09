@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart – Paws & Claws Pet Store</title>
+
+    <style>
+        body.loading { overflow: hidden; }
+        .page-loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #FDFCF8; z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .page-loader.fade-out {
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Lato:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+    <link rel="stylesheet" href="css/main.css">
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/main.js"></script>
+</head>
+<body class="loading">
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-icons">
+                <i class="ph-bold ph-cat" style="font-size: 3rem; color: var(--clr-primary); margin: 0 0.5rem;"></i>
+                <i class="ph-bold ph-dog" style="font-size: 3rem; color: var(--clr-primary); margin: 0 0.5rem;"></i>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="loader-text" id="loaderText">Loading… 0%</p>
+        </div>
+    </div>
+
+    <div class="cart-animation-overlay" id="cartAnimation">
+        <div class="cart-animation-circle"><span class="cart-animation-icon">✓</span><span class="cart-animation-text">Added to Cart</span></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="navbar-pill">
+            <a href="index.html" class="logo"><i class="ph-bold ph-paw-print icon-md"></i> Paws & Claws</a>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon" id="cartIcon"><i class="ph-bold ph-shopping-cart icon-md"></i> <span class="cart-badge" id="cartBadge">0</span></a>
+                <div class="vertical-divider"></div>
+                <a href="shop.html" class="btn btn-primary btn-shop-now">Shop Now</a>
+                <button class="header-settings-btn" id="headerSettingsBtn" aria-label="Settings">
+                    <i class="ph-bold ph-gear icon-md"></i>
+                </button>
+            </div>
+
+            <div class="settings-dropdown" id="settingsDropdown">
+                <div class="settings-row">
+                    <span>Dark mode</span>
+                    <button id="darkModeToggle" class="dark-toggle" aria-label="Dark mode"><i class="ph-bold ph-moon icon-md"></i></button>
+                </div>
+                <div class="settings-row">
+                    <span>View mode</span>
+                    <select id="viewSelect">
+                        <option value="auto" selected>Auto</option>
+                        <option value="mobile">Mobile</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="desktop">Desktop</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html"><i class="ph-bold ph-house"></i> Home</a>
+        <a href="shop.html"><i class="ph-bold ph-storefront"></i> Shop</a>
+        <a href="cart.html" class="active"><i class="ph-fill ph-shopping-cart"></i> Cart</a>
+        <a href="contact.html"><i class="ph-bold ph-chat-teardrop"></i> Contact</a>
+    </nav>
+
+    <main class="reveal">
+        <section class="cart-section">
+            <div class="container">
+                <h1>Your Cart</h1>
+                <div id="cartItems"></div>
+                <div id="cartSummary" style="display:none;">
+                    <p><strong>Total: $<span id="cartTotal">0.00</span></strong></p>
+                    <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                </div>
+                <p id="emptyCartMsg" style="display:none;">Your cart is empty. <a href="shop.html">Continue shopping →</a></p>
+                <p id="checkoutMsg" style="display:none;" class="form-message"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer-premium">
+        <div class="footer-logo-wrap">
+            <div class="footer-logo-circle"><i class="ph-bold ph-paw-print icon-lg" style="color:white;"></i></div>
+        </div>
+        <div class="footer-container">
+            <div class="footer-col footer-contact">
+                <h4>Contact</h4>
+                <p><i class="ph-bold ph-map-pin"></i> 123 Wagging Tail Lane, Pet City, PC 10001</p>
+                <p><i class="ph-bold ph-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="ph-bold ph-envelope"></i> hello@pawsandclaws.demo</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="ph-bold ph-facebook-logo"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="ph-bold ph-twitter-logo"></i></a>
+                </div>
+            </div>
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html">Your Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-cta">
+                <h4>Ready to Treat Your Pet?</h4>
+                <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                <a href="index.html#newsletter" class="btn btn-outline-footer">Newsletter</a>
+            </div>
+            <div class="footer-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Contact</button>
+                    <div class="accordion-panel">
+                        <p><i class="ph-bold ph-map-pin"></i> 123 Wagging Tail Lane, Pet City, PC 10001</p>
+                        <p><i class="ph-bold ph-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="ph-bold ph-envelope"></i> hello@pawsandclaws.demo</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="ph-bold ph-facebook-logo"></i></a>
+                            <a href="#"><i class="ph-bold ph-instagram-logo"></i></a>
+                            <a href="#"><i class="ph-bold ph-twitter-logo"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Quick Links</button>
+                    <div class="accordion-panel">
+                        <ul>
+                            <li><a href="shop.html">Shop All</a></li>
+                            <li><a href="about.html">Our Story</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="cart.html">Your Cart</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Get Started</button>
+                    <div class="accordion-panel">
+                        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                        <a href="index.html#newsletter" class="btn btn-outline-footer">Newsletter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Paws & Claws. All rights reserved. | <a href="#">Cookie Policy</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var cartItemsDiv = document.getElementById('cartItems');
+            var emptyMsg = document.getElementById('emptyCartMsg');
+            var summaryDiv = document.getElementById('cartSummary');
+            var totalSpan = document.getElementById('cartTotal');
+            var checkoutBtn = document.getElementById('checkoutBtn');
+            var checkoutMsg = document.getElementById('checkoutMsg');
+            var cart = getCart();
+
+            function renderCart() {
+                cart = getCart();
+                cartItemsDiv.innerHTML = '';
+                if (cart.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    summaryDiv.style.display = 'none';
+                    checkoutMsg.style.display = 'none';
+                    return;
+                }
+                emptyMsg.style.display = 'none';
+                summaryDiv.style.display = 'block';
+                checkoutMsg.style.display = 'none';
+                var total = 0;
+                cart.forEach(function (item) {
+                    total += item.price * item.quantity;
+                    var itemDiv = document.createElement('div');
+                    itemDiv.className = 'cart-item';
+                    itemDiv.innerHTML =
+                        '<img src="' + item.image + '" alt="' + item.name + '" class="cart-item-img">' +
+                        '<div class="cart-item-info"><h4>' + item.name + '</h4><p class="price">$' + item.price.toFixed(2) + ' each</p></div>' +
+                        '<div class="cart-item-qty"><button class="qty-btn minus" data-id="' + item.id + '">−</button><span class="qty-num">' + item.quantity + '</span><button class="qty-btn plus" data-id="' + item.id + '">+</button></div>' +
+                        '<button class="btn btn-add remove-btn" data-id="' + item.id + '">Remove</button>';
+                    cartItemsDiv.appendChild(itemDiv);
+                });
+                totalSpan.textContent = total.toFixed(2);
+
+                document.querySelectorAll('.qty-btn.minus').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var id = parseInt(btn.getAttribute('data-id'));
+                        var item = cart.find(function (i) { return i.id === id; });
+                        if (item) { updateQuantity(id, item.quantity - 1); renderCart(); }
+                    });
+                });
+                document.querySelectorAll('.qty-btn.plus').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var id = parseInt(btn.getAttribute('data-id'));
+                        var item = cart.find(function (i) { return i.id === id; });
+                        if (item) { updateQuantity(id, item.quantity + 1); renderCart(); }
+                    });
+                });
+                document.querySelectorAll('.remove-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        removeFromCart(parseInt(btn.getAttribute('data-id')));
+                        renderCart();
+                    });
+                });
+            }
+            renderCart();
+            checkoutBtn.addEventListener('click', function () {
+                localStorage.removeItem('petCart');
+                updateCartBadge();
+                cart = [];
+                cartItemsDiv.innerHTML = '';
+                summaryDiv.style.display = 'none';
+                emptyMsg.style.display = 'none';
+                checkoutMsg.style.display = 'block';
+                checkoutMsg.textContent = 'Thank you! Your order has been placed (demo).';
+            });
+        });
+    </script>
+</body>
+</html>

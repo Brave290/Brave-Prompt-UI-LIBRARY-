@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Claws Pet Store</title>
+
+    <!-- Critical inline styles for preloader -->
+    <style>
+        body.loading { overflow: hidden; }
+        .page-loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #FDFCF8; z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .page-loader.fade-out {
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Lato:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+    <link rel="stylesheet" href="css/main.css">
+    <script defer src="js/product.js"></script>
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/main.js"></script>
+</head>
+<body class="loading">
+
+    <!-- PRELOADER (cat + dog, pill progress bar) -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-icons">
+                <i class="ph-bold ph-cat" style="font-size: 3rem; color: var(--clr-primary); margin: 0 0.5rem;"></i>
+                <i class="ph-bold ph-dog" style="font-size: 3rem; color: var(--clr-primary); margin: 0 0.5rem;"></i>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="loader-text" id="loaderText">Loading… 0%</p>
+        </div>
+    </div>
+
+    <div class="cart-animation-overlay" id="cartAnimation">
+        <div class="cart-animation-circle"><span class="cart-animation-icon">✓</span><span class="cart-animation-text">Added to Cart</span></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="navbar-pill">
+            <a href="index.html" class="logo"><i class="ph-bold ph-paw-print icon-md"></i> Paws & Claws</a>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon" id="cartIcon"><i class="ph-bold ph-shopping-cart icon-md"></i> <span class="cart-badge" id="cartBadge">0</span></a>
+                <div class="vertical-divider"></div>
+                <a href="shop.html" class="btn btn-primary btn-shop-now">Shop Now</a>
+                <button class="header-settings-btn" id="headerSettingsBtn" aria-label="Settings">
+                    <i class="ph-bold ph-gear icon-md"></i>
+                </button>
+            </div>
+
+            <div class="settings-dropdown" id="settingsDropdown">
+                <div class="settings-row">
+                    <span>Dark mode</span>
+                    <button id="darkModeToggle" class="dark-toggle" aria-label="Dark mode"><i class="ph-bold ph-moon icon-md"></i></button>
+                </div>
+                <div class="settings-row">
+                    <span>View mode</span>
+                    <select id="viewSelect">
+                        <option value="auto" selected>Auto</option>
+                        <option value="mobile">Mobile</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="desktop">Desktop</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="active"><i class="ph-fill ph-house"></i> Home</a>
+        <a href="shop.html"><i class="ph-bold ph-storefront"></i> Shop</a>
+        <a href="cart.html"><i class="ph-bold ph-shopping-cart"></i> Cart</a>
+        <a href="contact.html"><i class="ph-bold ph-chat-teardrop"></i> Contact</a>
+    </nav>
+
+    <section class="hero reveal">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Treat Your Pet <span class="highlight">Like Royalty!</span></h1>
+                <p>Fresh food, fun toys, and everything your furry (or feathered) friend needs to live their best life.</p>
+                <div class="hero-cta">
+                    <a href="shop.html" class="btn btn-primary btn-large">Shop Now</a>
+                    <a href="about.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=500&fit=crop" alt="Happy dog with treats">
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-products reveal">
+        <div class="container">
+            <h2>Popular Picks</h2>
+            <div class="carousel-stack" id="carouselStack">
+                <div class="carousel-card left" id="card-left"></div>
+                <div class="carousel-card center" id="card-center"></div>
+                <div class="carousel-card right" id="card-right"></div>
+                <button class="carousel-btn carousel-prev" id="carouselPrev">‹</button>
+                <button class="carousel-btn carousel-next" id="carouselNext">›</button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <a href="shop.html" class="view-all">View All Products →</a>
+        </div>
+    </section>
+
+    <section class="categories reveal">
+        <div class="container">
+            <h2><i class="ph-bold ph-paw-print"></i> Shop by Pet</h2>
+            <div class="category-grid">
+                <a href="shop.html?category=dogs" class="category-card" style="background-image: url('https://images.unsplash.com/photo-1552053831-71594a27632d?w=300&h=200&fit=crop');">
+                    <i class="ph-bold ph-dog icon-lg"></i> Dogs
+                </a>
+                <a href="shop.html?category=cats" class="category-card" style="background-image: url('https://placekitten.com/300/200');">
+                    <i class="ph-bold ph-cat icon-lg"></i> Cats
+                </a>
+                <a href="shop.html?category=birds" class="category-card" style="background-image: url('https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=300&h=200&fit=crop');">
+                    <i class="ph-bold ph-bird icon-lg"></i> Birds
+                </a>
+                <a href="shop.html?category=fish" class="category-card" style="background-image: url('https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=300&h=200&fit=crop');">
+                    <i class="ph-bold ph-fish icon-lg"></i> Fish
+                </a>
+                <a href="shop.html?category=small-pets" class="category-card" style="background-image: url('https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=300&h=200&fit=crop');">
+                    <i class="ph-bold ph-rabbit icon-lg"></i> Small Pets
+                </a>
+                <a href="shop.html?category=reptiles" class="category-card" style="background-image: url('https://images.unsplash.com/photo-1599059813005-2f629c05efd6?w=300&h=200&fit=crop');">
+                    <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24 Q16 20 24 22 Q32 24 40 20"/><circle cx="24" cy="22" r="3" fill="currentColor"/><path d="M16 22 L12 14 M32 22 L36 14"/></svg>
+                    Reptiles
+                </a>
+                <a href="shop.html?category=farm-animals" class="category-card" style="background-image: url('https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?w=300&h=200&fit=crop');">
+                    <i class="ph-bold ph-cow icon-lg"></i> Farm Animals
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="wellness-tip reveal">
+        <div class="container">
+            <div class="tip-card">
+                <i class="ph-bold ph-lightbulb icon-lg"></i>
+                <p id="dailyTip">Keep fresh water available for your pets at all times.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter reveal" id="newsletter">
+        <div class="container">
+            <h2>Get Treats in Your Inbox</h2>
+            <form id="newsletterForm">
+                <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <p class="form-message" id="newsletterMsg"></p>
+        </div>
+    </section>
+
+    <section class="testimonials reveal">
+        <div class="container">
+            <h2>Happy Pet Parents</h2>
+            <div class="testimonial-grid">
+                <blockquote class="testimonial">
+                    <p>"My cat loves the bed! Fast delivery and great quality."</p>
+                    <cite>— Luna's human</cite>
+                    <div><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i></div>
+                </blockquote>
+                <blockquote class="testimonial">
+                    <p>"Best chew toys ever. My puppy is obsessed."</p>
+                    <cite>— Max's dad</cite>
+                    <div><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i></div>
+                </blockquote>
+                <blockquote class="testimonial">
+                    <p>"The bird swing is perfect. Highly recommend this store!"</p>
+                    <cite>— Kiwi's mom</cite>
+                    <div><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i><i class="ph-bold ph-star star-icon"></i></div>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer-premium">
+        <div class="footer-logo-wrap">
+            <div class="footer-logo-circle"><i class="ph-bold ph-paw-print icon-lg" style="color:white;"></i></div>
+        </div>
+        <div class="footer-container">
+            <div class="footer-col footer-contact">
+                <h4>Contact</h4>
+                <p><i class="ph-bold ph-map-pin"></i> 123 Wagging Tail Lane, Pet City, PC 10001</p>
+                <p><i class="ph-bold ph-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="ph-bold ph-envelope"></i> hello@pawsandclaws.demo</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="ph-bold ph-facebook-logo"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="ph-bold ph-twitter-logo"></i></a>
+                </div>
+            </div>
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html">Your Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-cta">
+                <h4>Ready to Treat Your Pet?</h4>
+                <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                <a href="index.html#newsletter" class="btn btn-outline-footer">Newsletter</a>
+            </div>
+            <div class="footer-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Contact</button>
+                    <div class="accordion-panel">
+                        <p><i class="ph-bold ph-map-pin"></i> 123 Wagging Tail Lane, Pet City, PC 10001</p>
+                        <p><i class="ph-bold ph-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="ph-bold ph-envelope"></i> hello@pawsandclaws.demo</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="ph-bold ph-facebook-logo"></i></a>
+                            <a href="#"><i class="ph-bold ph-instagram-logo"></i></a>
+                            <a href="#"><i class="ph-bold ph-twitter-logo"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Quick Links</button>
+                    <div class="accordion-panel">
+                        <ul>
+                            <li><a href="shop.html">Shop All</a></li>
+                            <li><a href="about.html">Our Story</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="cart.html">Your Cart</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Get Started</button>
+                    <div class="accordion-panel">
+                        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                        <a href="index.html#newsletter" class="btn btn-outline-footer">Newsletter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Paws & Claws. All rights reserved. | <a href="#">Cookie Policy</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+</body>
+</html>

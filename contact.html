@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – Paws & Claws Pet Store</title>
+
+    <style>
+        body.loading { overflow: hidden; }
+        .page-loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #FDFCF8; z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .page-loader.fade-out {
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Lato:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+    <link rel="stylesheet" href="css/main.css">
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/contact.js"></script>
+    <script defer src="js/main.js"></script>
+</head>
+<body class="loading">
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-icons">
+                <i class="ph-bold ph-cat" style="font-size: 3rem; color: var(--clr-primary); margin: 0 0.5rem;"></i>
+                <i class="ph-bold ph-dog" style="font-size: 3rem; color: var(--clr-primary); margin: 0 0.5rem;"></i>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="loader-text" id="loaderText">Loading… 0%</p>
+        </div>
+    </div>
+
+    <div class="cart-animation-overlay" id="cartAnimation">
+        <div class="cart-animation-circle"><span class="cart-animation-icon">✓</span><span class="cart-animation-text">Added to Cart</span></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="navbar-pill">
+            <a href="index.html" class="logo"><i class="ph-bold ph-paw-print icon-md"></i> Paws & Claws</a>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon" id="cartIcon"><i class="ph-bold ph-shopping-cart icon-md"></i> <span class="cart-badge" id="cartBadge">0</span></a>
+                <div class="vertical-divider"></div>
+                <a href="shop.html" class="btn btn-primary btn-shop-now">Shop Now</a>
+                <button class="header-settings-btn" id="headerSettingsBtn" aria-label="Settings">
+                    <i class="ph-bold ph-gear icon-md"></i>
+                </button>
+            </div>
+
+            <div class="settings-dropdown" id="settingsDropdown">
+                <div class="settings-row">
+                    <span>Dark mode</span>
+                    <button id="darkModeToggle" class="dark-toggle" aria-label="Dark mode"><i class="ph-bold ph-moon icon-md"></i></button>
+                </div>
+                <div class="settings-row">
+                    <span>View mode</span>
+                    <select id="viewSelect">
+                        <option value="auto" selected>Auto</option>
+                        <option value="mobile">Mobile</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="desktop">Desktop</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html"><i class="ph-bold ph-house"></i> Home</a>
+        <a href="shop.html"><i class="ph-bold ph-storefront"></i> Shop</a>
+        <a href="cart.html"><i class="ph-bold ph-shopping-cart"></i> Cart</a>
+        <a href="contact.html" class="active"><i class="ph-fill ph-chat-teardrop"></i> Contact</a>
+    </nav>
+
+    <section class="page-title reveal">
+        <div class="container"><h1>Contact Us</h1><p>We'd love to hear from you and your pets!</p></div>
+    </section>
+    <section class="contact-section reveal">
+        <div class="container contact-layout">
+            <div class="contact-form-wrapper">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm" class="contact-form" style="background:white; padding:2em; border-radius:var(--radius); box-shadow:var(--shadow);">
+                    <div class="form-group"><label for="name">Your Name</label><input type="text" id="name" placeholder="e.g. Jane Smith" required></div>
+                    <div class="form-group"><label for="email">Your Email</label><input type="email" id="email" placeholder="e.g. jane@example.com" required></div>
+                    <div class="form-group"><label for="subject">Subject</label><select id="subject"><option value="">-- Choose a topic --</option><option value="order">Order question</option><option value="product">Product inquiry</option><option value="feedback">General feedback</option><option value="other">Other</option></select></div>
+                    <div class="form-group"><label for="message">Your Message</label><textarea id="message" rows="5" placeholder="Tell us how we can help..." required></textarea></div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                <p class="form-message" id="contactMsg"></p>
+            </div>
+            <div class="contact-info">
+                <h2>Other Ways to Reach Us</h2>
+                <div class="info-item"><i class="ph-bold ph-envelope icon-lg"></i><div><h4>Email</h4><p>hello@pawsandclaws.demo</p></div></div>
+                <div class="info-item"><i class="ph-bold ph-phone icon-lg"></i><div><h4>Phone</h4><p>+1 (555) 123-4567</p></div></div>
+                <div class="info-item"><i class="ph-bold ph-map-pin icon-lg"></i><div><h4>Address</h4><p>123 Wagging Tail Lane<br>Pet City, PC 10001</p></div></div>
+                <div class="info-item"><i class="ph-bold ph-clock icon-lg"></i><div><h4>Hours</h4><p>Mon–Fri: 9am–6pm<br>Sat: 10am–4pm<br>Sun: Closed</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer-premium">
+        <div class="footer-logo-wrap">
+            <div class="footer-logo-circle"><i class="ph-bold ph-paw-print icon-lg" style="color:white;"></i></div>
+        </div>
+        <div class="footer-container">
+            <div class="footer-col footer-contact">
+                <h4>Contact</h4>
+                <p><i class="ph-bold ph-map-pin"></i> 123 Wagging Tail Lane, Pet City, PC 10001</p>
+                <p><i class="ph-bold ph-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="ph-bold ph-envelope"></i> hello@pawsandclaws.demo</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="ph-bold ph-facebook-logo"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="ph-bold ph-twitter-logo"></i></a>
+                </div>
+            </div>
+            <div class="footer-col footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html">Your Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-cta">
+                <h4>Ready to Treat Your Pet?</h4>
+                <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                <a href="index.html#newsletter" class="btn btn-outline-footer">Newsletter</a>
+            </div>
+            <div class="footer-accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Contact</button>
+                    <div class="accordion-panel">
+                        <p><i class="ph-bold ph-map-pin"></i> 123 Wagging Tail Lane, Pet City, PC 10001</p>
+                        <p><i class="ph-bold ph-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="ph-bold ph-envelope"></i> hello@pawsandclaws.demo</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="ph-bold ph-facebook-logo"></i></a>
+                            <a href="#"><i class="ph-bold ph-instagram-logo"></i></a>
+                            <a href="#"><i class="ph-bold ph-twitter-logo"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Quick Links</button>
+                    <div class="accordion-panel">
+                        <ul>
+                            <li><a href="shop.html">Shop All</a></li>
+                            <li><a href="about.html">Our Story</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="cart.html">Your Cart</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Get Started</button>
+                    <div class="accordion-panel">
+                        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+                        <a href="index.html#newsletter" class="btn btn-outline-footer">Newsletter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Paws & Claws. All rights reserved. | <a href="#">Cookie Policy</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+</body>
+</html>
